@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | José Vicente Felipe Bunina</title>
+  <meta name="description" content="Portfolio profesional de José Vicente Felipe Bunina, estudiante de DAM con experiencia en ciberseguridad, soporte técnico, formación digital y servicios gestionados." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121a31;
+      --card: rgba(255,255,255,0.06);
+      --card-border: rgba(255,255,255,0.12);
+      --text: #e8ecf8;
+      --muted: #aab4d3;
+      --accent: #67b7ff;
+      --accent-2: #8ef0c9;
+      --shadow: 0 20px 45px rgba(0,0,0,0.25);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(103, 183, 255, 0.16), transparent 30%),
+        radial-gradient(circle at top right, rgba(142, 240, 201, 0.12), transparent 25%),
+        linear-gradient(180deg, #09101f 0%, #0c1428 55%, #09101f 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 16, 31, 0.65);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 1.05rem;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: 0.25s ease;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 5.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid rgba(103, 183, 255, 0.3);
+      background: rgba(103, 183, 255, 0.08);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.6rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 62ch;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 1.25rem;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #86cbff);
+      color: #07101f;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.12);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-box {
+      min-height: 380px;
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(103,183,255,0.12), rgba(142,240,201,0.08)),
+        rgba(255,255,255,0.03);
+      border: 1px dashed rgba(255,255,255,0.18);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .profile-box small {
+      color: var(--muted);
+      max-width: 20ch;
+    }
+
+    section {
+      padding: 2rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 65ch;
+      margin-bottom: 1.8rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 1.2rem;
+      border-left: 2px solid rgba(103, 183, 255, 0.28);
+      margin-left: 0.35rem;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -0.48rem;
+      top: 0.25rem;
+      width: 0.8rem;
+      height: 0.8rem;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(103,183,255,0.12);
+    }
+
+    .timeline-item span {
+      display: inline-block;
+      color: var(--accent-2);
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .tag {
+      padding: 0.65rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+
+    .highlight {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .projects-placeholder {
+      border: 1px dashed rgba(255,255,255,0.18);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1rem 1.1rem;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    footer {
+      padding: 2.4rem 0 3rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .note {
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 4rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        flex-direction: column;
+        gap: 0.9rem;
+        align-items: flex-start;
+      }
+
+      h1 {
+        font-size: 2.4rem;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">Tu<span>Portfolio</span></a>
+      <nav class="nav-links">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#formacion">Formación</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Estudiante de DAM · Perfil técnico</div>
+          <h1>Hola, soy <span style="color: var(--accent);">José Vicente</span>.</h1>
+          <p>
+            Soy estudiante de <span class="highlight">Desarrollo de Aplicaciones Multiplataforma (DAM)</span>, técnico en <span class="highlight">Sistemas Microinformáticos y Redes</span> y cuento con experiencia en <span class="highlight">ciberseguridad</span>, servicios gestionados, soporte técnico y formación en competencias digitales. Me interesa unir infraestructura y desarrollo de software para seguir creciendo dentro del sector IT.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contacto">Contactar conmigo</a>
+            <a class="btn btn-secondary" href="#proyectos">Ver proyectos</a>
+          </div>
+          <p class="note">
+            Ubicación: Albacete · Disponibilidad inmediata por las mañanas · Carné de conducir y vehículo propio.
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <div class="profile-box">
+            <div>
+              <h3 style="margin-bottom: 0.7rem;">Espacio para tu foto o avatar</h3>
+              <small>
+                Puedes reemplazar este bloque por una imagen, una ilustración, tu logo personal o una captura de algún proyecto.
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre-mi">
+      <div class="container">
+        <h2 class="section-title">Sobre mí</h2>
+        <p class="section-subtitle">
+          Técnico en Sistemas Microinformáticos y Redes, actualmente cursando DAM. Tengo formación en ciberseguridad y experiencia en servicios gestionados, soporte en entornos corporativos y formación tecnológica. Me considero una persona proactiva, con alta capacidad de aprendizaje, orientación al trabajo en equipo y motivación por seguir desarrollándome profesionalmente.
+        </p>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Perfil</h3>
+            <p>
+              Estudiante de DAM con interés en desarrollo de software, sistemas, redes y ciberseguridad aplicada a entornos profesionales.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Fortalezas</h3>
+            <p>
+              Actitud proactiva, capacidad de adaptación, organización, gestión del tiempo y facilidad para aprender en entornos técnicos y dinámicos.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Objetivo</h3>
+            <p>
+              Consolidar un perfil que combine infraestructura, soporte y desarrollo multiplataforma, aportando valor real en proyectos tecnológicos.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="formacion">
+      <div class="container">
+        <h2 class="section-title">Formación</h2>
+        <p class="section-subtitle">
+          Mi recorrido académico me ha permitido construir una base progresiva dentro del sector informático.
+        </p>
+
+        <div class="card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <span>Actualmente</span>
+              <h3>CFGS Desarrollo de Aplicaciones Multiplataforma (DAM)</h3>
+              <p>Leonardo Da Vinci – Albacete. Formación orientada al desarrollo de software, programación, bases de datos y creación de aplicaciones multiplataforma.</p>
+            </div>
+            <div class="timeline-item">
+              <span>09/2023 – 06/2025</span>
+              <h3>Técnico en Sistemas Microinformáticos y Redes</h3>
+              <p>Leonardo Da Vinci – Albacete. Base técnica en sistemas, redes, mantenimiento de equipos, soporte informático y administración básica de entornos tecnológicos.</p>
+            </div>
+            <div class="timeline-item">
+              <span>2021 – 2023</span>
+              <h3>FPB Informática de Oficina</h3>
+              <p>Leonardo Da Vinci – Albacete. Formación en herramientas informáticas, soporte básico y competencias digitales aplicadas.</p>
+            </div>
+          </div>
+                    <div class="timeline-item">
+              <span>2026</span>
+              <h3>Certificado de Iniciación al Desarrollo con IA</h3>
+              <p>BIG School.</p>
+            </div>
+            <div class="timeline-item">
+              <span>05/2025</span>
+              <h3>Analista Junior en Ciberseguridad</h3>
+              <p>Cisco Networking Academy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="container">
+        <h2 class="section-title">Experiencia</h2>
+        <p class="section-subtitle">
+          He participado en distintos entornos profesionales y educativos que me han ayudado a desarrollar una visión práctica de la informática.
+        </p>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Ciberseguridad y Servicios Gestionados · SOTHIS by Nunsys Group</h3>
+            <p>
+              03/2025 – 06/2025. Soporte en entornos corporativos, gestión de incidencias, monitorización de sistemas y apoyo en tareas básicas de ciberseguridad dentro de un entorno profesional de servicios gestionados.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Formador en campamentos digitales · Cibervoluntarios.org</h3>
+            <p>
+              07/2025 – 09/2025. Formación en competencias digitales y uso seguro de internet, trabajando con jóvenes en entornos educativos y fomentando un uso responsable de la tecnología.
+            </p>
+          </article>
+        </div>
+
+        <div class="card" style="margin-top: 1.2rem;">
+          <h3>Otras experiencias</h3>
+          <p>
+            <strong>Departamento de Informática – Instituto CEFA (Albacete)</strong> · 03/2023 – 06/2023<br />
+            Experiencia de apoyo en entorno informático y técnico.<br /><br />
+            <strong>Camarero – Can Alfredo (Ibiza)</strong> · 06/2023 – 09/2023<br />
+            Experiencia de atención al cliente, organización y trabajo bajo presión, reforzando habilidades personales transferibles al ámbito profesional.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Tecnologías e intereses</h2>
+        <p class="section-subtitle">
+          Aquí puedes añadir tus conocimientos actuales, herramientas que utilizas o áreas que te interesa seguir desarrollando.
+        </p>
+
+        <div class="card">
+          <div class="skills">
+            <span class="tag">Windows</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Redes TCP/IP</span>
+            <span class="tag">Ciberseguridad básica</span>
+            <span class="tag">Java</span>
+            <span class="tag">Programación</span>
+            <span class="tag">Soporte técnico</span>
+            <span class="tag">Monitorización</span>
+            <span class="tag">Gestión de incidencias</span>
+            <span class="tag">Trabajo en equipo</span>
+            <span class="tag">Organización</span>
+            <span class="tag">Adaptación</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="container">
+        <h2 class="section-title">Proyectos</h2>
+        <p class="section-subtitle">
+          Este apartado queda listo para que añada mis proyectos personales, académicos o colaborativos y pueda mostrar de forma práctica mis conocimientos y evolución.
+        </p>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Proyecto destacado #1</h3>
+            <p>
+              Espacio reservado para un proyecto de DAM, desarrollo web, aplicación Java o práctica técnica relacionada con sistemas o ciberseguridad.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Proyecto destacado #2</h3>
+            <p>
+              Aquí puedo añadir repositorios de GitHub, ejercicios académicos, automatizaciones, prácticas de laboratorio o cualquier proyecto que refleje mis capacidades técnicas.
+            </p>
+          </article>
+        </div>
+
+        <div class="projects-placeholder" style="margin-top: 1.2rem;">
+          <strong>Ideas para completar esta sección:</strong><br />
+          aplicaciones de clase, proyectos en Java, páginas web, ejercicios de bases de datos, prácticas de ciberseguridad, automatizaciones, scripts útiles o colaboraciones.
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <h2 class="section-title">Contacto</h2>
+        <p class="section-subtitle">
+          Sustituye estos datos por los tuyos para que reclutadores, empresas o colaboradores puedan encontrarte fácilmente.
+        </p>
+
+        <div class="card">
+          <div class="contact-list">
+            <div class="contact-item">
+              <strong>Email</strong>
+              <span>josevi2204@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <strong>GitHub</strong>
+              <span>github.com/tuusuario</span>
+            </div>
+            <div class="contact-item">
+              <strong>LinkedIn</strong>
+              <span>linkedin.com/in/tuusuario</span>
+            </div>
+            <div class="contact-item">
+              <strong>Ubicación</strong>
+              <span>Albacete, España</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 · José Vicente Felipe Bunina · Portfolio personal</p>
+    </div>
+  </footer>
+</body>
+</html>
